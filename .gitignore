@@ -1,0 +1,7 @@
+.venv/
+.models/
+__pycache__/
+checkpoints/
+*.egg-info/
+.ruff_cache/
+runs/
