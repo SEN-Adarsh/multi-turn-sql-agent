@@ -1,4 +1,5 @@
 import json
+import re
 import sqlite3
 import tempfile
 from collections import Counter
@@ -141,7 +142,7 @@ def episode(
         turn = {"raw": raw}
         history.append(turn)
         try:
-            action = json.loads(raw)
+            action = parse_action(raw)
             name, args = action["action"], action["args"]
             if (
                 set(action) != {"action", "args"}
@@ -207,4 +208,19 @@ def episode(
 
 def act(name, **args):
     return json.dumps(dict(action=name, args=args))
+
+
+def parse_action(raw):
+    """Parse a JSON action, including the Markdown fences chat models often add."""
+    if not isinstance(raw, str):
+        raise ValueError("action must be text")
+    text = raw.strip()
+    if text.startswith("```"):
+        match = re.fullmatch(
+            r"```(?:json)?\s*(.*?)\s*```", text, re.IGNORECASE | re.DOTALL
+        )
+        if match is None:
+            raise ValueError("malformed JSON code fence")
+        text = match.group(1).strip()
+    return json.loads(text)
 

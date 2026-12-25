@@ -2,12 +2,19 @@ import json
 import sqlite3
 import unittest
 from sql_agent.demo import scripted
-from sql_agent.environment import episode, act, query, grade
+from sql_agent.environment import episode, act, query, grade, parse_action
 from sql_agent.tasks import suite
 from sql_agent.verify import audit
 
 
 class Acceptance(unittest.TestCase):
+    def test_fenced_action_json(self):
+        raw = '```json\n{"action":"submit_sql","args":{"sql":"SELECT 1"}}\n```'
+        self.assertEqual(
+            parse_action(raw),
+            {"action": "submit_sql", "args": {"sql": "SELECT 1"}},
+        )
+
     def test_pairs(self):
         a, b = suite()[8:10]
         views = []
