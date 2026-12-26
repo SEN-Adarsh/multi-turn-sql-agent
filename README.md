@@ -2,6 +2,8 @@
 
 A reproducible experiment in asking clarifying questions, repairing SQL, and checking answers on private SQLite populations. Run commands from the project root using Python 3.11 or newer.
 
+The completed L4 model comparison and verifier findings are summarized in [RESULTS.md](RESULTS.md). Full episode logs, adapters, training rollouts, and reports are under `runs/colab-full/`.
+
 ## Start with the April fixture
 
 ```sh
